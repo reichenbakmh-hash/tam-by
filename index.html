@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f5f1" />
+  <meta name="description" content="Enquête de satisfaction — Service Petit Ami. Dossier TMB-001." />
+  <title>Enquête de satisfaction — Service Petit Ami</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f5f1;
+      --paper: #fffefa;
+      --ink: #252724;
+      --muted: #777a73;
+      --line: #e8e5de;
+      --accent: #b66f82;
+      --accent-dark: #925365;
+      --accent-soft: #f5e9ec;
+      --green: #527761;
+      --green-soft: #eaf1eb;
+      --shadow: 0 18px 60px rgba(38, 35, 29, .07);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--bg); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px 18px 24px;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    button { font: inherit; }
+    .shell { width: 100%; max-width: 760px; margin: auto; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 0 2px 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand-mark {
+      width: 38px; height: 38px; flex: 0 0 38px;
+      display: grid; place-items: center;
+      border: 1px solid #dfd9d1;
+      border-radius: 12px;
+      background: rgba(255,254,250,.8);
+      color: var(--accent-dark);
+      font-size: 12px; font-weight: 800; letter-spacing: -.04em;
+    }
+    .brand-name { font-size: 13px; font-weight: 700; letter-spacing: -.02em; }
+    .brand-sub { margin-top: 3px; color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+    .confidential { color: var(--muted); font-size: 10px; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; white-space: nowrap; }
+    .soundtrack-hint { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -10px 2px 16px; padding: 10px 12px; border: 1px solid #eadde0; border-radius: 9px; background: #fffafb; color: #76525c; font-size: 11px; line-height: 1.45; }
+    .soundtrack-hint[hidden] { display: none; }
+    .soundtrack-hint button { flex: 0 0 auto; border: 0; background: transparent; color: var(--accent-dark); font: inherit; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid rgba(224,220,212,.9);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .card-head { padding: 30px 34px 22px; border-bottom: 1px solid var(--line); }
+    .eyebrow { color: var(--accent-dark); font-size: 10px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+    h1, h2, p { margin-top: 0; }
+    h1 { margin: 12px 0 9px; font-size: clamp(27px, 5vw, 38px); line-height: 1.1; letter-spacing: -.055em; font-weight: 720; }
+    h2 { margin: 12px 0 10px; font-size: clamp(22px, 4vw, 29px); line-height: 1.2; letter-spacing: -.045em; font-weight: 700; }
+    .lead { max-width: 560px; margin: 0; color: #62665f; font-size: 14px; line-height: 1.7; }
+    .meta-row { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 21px; }
+    .meta-pill { padding: 7px 10px; border: 1px solid var(--line); border-radius: 7px; color: #6e716a; font-size: 10px; font-weight: 650; letter-spacing: .04em; }
+
+    .card-body { padding: 28px 34px 32px; }
+    .progress-area { margin-bottom: 28px; }
+    .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .progress-label, .progress-count { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .progress-track { height: 5px; overflow: hidden; border-radius: 10px; background: #efede7; }
+    .progress-value { height: 100%; width: 0; border-radius: inherit; background: var(--accent); transition: width .35s ease; }
+    .question-number { color: var(--accent-dark); font-size: 11px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    .question-title { margin: 10px 0 8px; font-size: clamp(20px, 4vw, 25px); line-height: 1.25; letter-spacing: -.04em; }
+    .question-hint { margin: 0 0 22px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .answers { display: grid; gap: 10px; }
+    .answer {
+      display: flex; align-items: center; gap: 12px;
+      width: 100%; min-height: 54px; padding: 13px 15px;
+      border: 1px solid var(--line); border-radius: 11px;
+      background: #fffefa; color: #383b36; text-align: left;
+      cursor: pointer; transition: border-color .17s ease, background .17s ease, transform .17s ease, box-shadow .17s ease;
+    }
+    .answer:hover { border-color: #d2a8b4; background: #fffafb; transform: translateY(-1px); }
+    .answer:focus-visible, .primary:focus-visible, .secondary:focus-visible { outline: 3px solid rgba(182,111,130,.25); outline-offset: 3px; }
+    .answer.selected { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px rgba(182,111,130,.12); }
+    .answer-dot { display: grid; place-items: center; width: 17px; height: 17px; flex: 0 0 17px; border: 1px solid #d4d0c8; border-radius: 50%; color: white; font-size: 10px; }
+    .answer.selected .answer-dot { border-color: var(--accent); background: var(--accent); }
+    .answer-text { font-size: 13px; line-height: 1.45; }
+    .answer-note { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+
+    .runaway-stage { position: relative; min-height: 72px; }
+    .answer-runaway { position: absolute; left: 0; top: 8px; width: auto; max-width: 100%; min-height: 54px; padding-right: 18px; }
+    .runaway-counter { display: none; margin: 2px 0 0; color: var(--muted); font-size: 10px; }
+    .runaway-counter.visible { display: block; }
+    .question-actions { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 27px; }
+    .helper { color: var(--muted); font-size: 11px; line-height: 1.4; }
+    .primary, .secondary {
+      display: inline-flex; justify-content: center; align-items: center; gap: 9px;
+      min-height: 46px; padding: 0 19px; border-radius: 9px;
+      cursor: pointer; font-size: 12px; font-weight: 700;
+      transition: transform .15s ease, background .15s ease, opacity .15s ease;
+    }
+    .primary { border: 1px solid var(--ink); background: var(--ink); color: white; }
+    .primary:hover:not(:disabled) { background: #40433e; transform: translateY(-1px); }
+    .primary:disabled { opacity: .35; cursor: not-allowed; }
+    .secondary { border: 1px solid var(--line); background: transparent; color: var(--muted); }
+    .secondary:hover { background: #f7f5f0; }
+
+    .footer { display: flex; justify-content: space-between; gap: 14px; margin: 16px 3px 0; color: #999990; font-size: 10px; }
+    .screen { animation: appear .28s ease both; }
+    @keyframes appear { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+
+    .welcome-body { padding-top: 30px; }
+    .welcome-note { display: flex; gap: 12px; align-items: flex-start; margin: 24px 0 27px; padding: 15px; border: 1px solid #eee9e1; border-radius: 11px; background: #faf8f3; }
+    .note-mark { display: grid; place-items: center; width: 28px; height: 28px; flex: 0 0 28px; border-radius: 8px; background: var(--accent-soft); color: var(--accent-dark); font-weight: 800; }
+    .welcome-note p { margin: 0; color: #686b64; font-size: 12px; line-height: 1.6; }
+    .welcome-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+
+    .result-head { padding: 29px 34px 24px; border-bottom: 1px solid var(--line); }
+    .status-line { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid #d9e6db; border-radius: 6px; background: var(--green-soft); color: #496b53; font-size: 10px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #5d8b68; }
+    .result-body { padding: 28px 34px 32px; }
+    .score-panel { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 19px 20px; border: 1px solid #eee5e5; border-radius: 12px; background: #fcf8f8; }
+    .score-label { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .score { margin-top: 7px; color: var(--accent-dark); font-size: 34px; font-weight: 760; letter-spacing: -.06em; }
+    .stars { color: #b77b56; font-size: 19px; letter-spacing: 3px; white-space: nowrap; }
+    .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 19px 0; }
+    .result-cell { padding: 14px; border: 1px solid var(--line); border-radius: 10px; }
+    .result-cell span { display: block; color: var(--muted); font-size: 9px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    .result-cell strong { display: block; margin-top: 7px; font-size: 12px; line-height: 1.4; }
+    .result-copy { margin: 22px 0; color: #5e625b; font-size: 13px; line-height: 1.75; }
+    .result-copy strong { color: var(--ink); }
+    .internal-note { margin: 19px 0 22px; padding: 14px 16px; border-left: 2px solid #d9a8b5; background: #faf7f5; }
+    .internal-note span { display: block; margin-bottom: 5px; color: var(--accent-dark); font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .internal-note p { margin: 0; color: #686b64; font-size: 12px; line-height: 1.6; }
+    .whatsapp { width: 100%; min-height: 50px; border: 1px solid #286b48; background: #347c55; color: white; }
+    .whatsapp:hover { background: #286b48; }
+    .whatsapp svg { width: 17px; height: 17px; }
+    .result-footnote { margin: 12px 0 0; color: #96978f; text-align: center; font-size: 10px; line-height: 1.5; }
+    .restart { display: block; margin: 16px auto 0; border: 0; background: transparent; color: var(--muted); font-size: 11px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+    @media (max-width: 560px) {
+      body { padding: 17px 12px 18px; }
+      .topbar { margin-bottom: 16px; }
+      .confidential { font-size: 8px; }
+      .card-head, .result-head { padding: 25px 22px 20px; }
+      .card-body, .result-body { padding: 23px 22px 25px; }
+      .welcome-body { padding-top: 25px; }
+      .footer { font-size: 9px; }
+      .question-actions { align-items: flex-end; }
+      .helper { max-width: 150px; }
+      .primary, .secondary { min-height: 44px; padding: 0 15px; }
+      .score-panel { padding: 16px; }
+      .stars { font-size: 16px; letter-spacing: 1px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <audio id="soundtrack" preload="auto" loop playsinline>
+    <source src="assets/l-o-v-e.m4a" type="audio/mp4" />
+  </audio>
+
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">SP</div>
+        <div>
+          <div class="brand-name">Service Petit Ami</div>
+          <div class="brand-sub">Cellule qualité & fidélisation</div>
+        </div>
+      </div>
+      <div class="confidential">Enquête confidentielle</div>
+    </header>
+    <div class="soundtrack-hint" id="soundtrackHint" hidden>
+      <span>La bande-son n'a pas démarré automatiquement.</span>
+      <button id="enableMusicButton" type="button">Activer L-O-V-E</button>
+    </div>
+
+    <section class="card" id="app" aria-live="polite">
+      <div class="screen" id="welcome">
+        <div class="card-head">
+          <div class="eyebrow">Campagne de satisfaction · TMB-001</div>
+          <h1>Bonjour Tamby.</h1>
+          <p class="lead">Dans le cadre de notre démarche d'amélioration continue, nous souhaitons recueillir votre avis concernant votre expérience auprès de notre service Petit Ami.</p>
+          <div class="meta-row">
+            <span class="meta-pill">4 questions</span>
+            <span class="meta-pill">90 secondes</span>
+            <span class="meta-pill">Réponses confidentielles</span>
+            <span class="meta-pill">Bande-son incluse</span>
+          </div>
+        </div>
+        <div class="card-body welcome-body">
+          <div class="welcome-note">
+            <div class="note-mark">i</div>
+            <p>Votre opinion compte énormément. Elle sera étudiée avec le plus grand sérieux par notre unique agent qualité, qui se trouve être également le conseiller évalué. Une bande-son accompagnera votre visite dès le lancement de l'enquête.</p>
+          </div>
+          <div class="welcome-actions">
+            <span class="helper">Merci de votre participation.</span>
+            <button class="primary" id="startButton" type="button">Commencer l'enquête <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen" id="questionScreen" hidden>
+        <div class="card-head">
+          <div class="eyebrow">Évaluation de votre expérience</div>
+          <h1>Votre avis compte.</h1>
+          <p class="lead">Quelques questions rapides afin de mesurer la qualité du service rendu.</p>
+        </div>
+        <div class="card-body">
+          <div class="progress-area">
+            <div class="progress-top">
+              <span class="progress-label">Progression du questionnaire</span>
+              <span class="progress-count" id="progressCount">01 / 04</span>
+            </div>
+            <div class="progress-track"><div class="progress-value" id="progressValue"></div></div>
+          </div>
+          <div id="questionContent"></div>
+          <div class="question-actions">
+            <span class="helper" id="selectionHint">Veuillez sélectionner une réponse.</span>
+            <button class="primary" id="nextButton" type="button" disabled>Continuer <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen" id="resultScreen" hidden>
+        <div class="result-head">
+          <div class="status-line"><span class="status-dot"></span> Enquête clôturée</div>
+          <h1>Merci, Tamby.</h1>
+          <p class="lead">Votre retour a bien été enregistré. Le rapport de satisfaction est maintenant disponible.</p>
+        </div>
+        <div class="result-body">
+          <div class="score-panel">
+            <div>
+              <div class="score-label">Note globale du service</div>
+              <div class="score">5,0 <span style="font-size:15px;font-weight:650;letter-spacing:0">/ 5</span></div>
+            </div>
+            <div class="stars" aria-label="5 étoiles">★★★★★</div>
+          </div>
+          <div class="result-grid">
+            <div class="result-cell"><span>Statut du conseiller</span><strong>Maintenu en poste</strong></div>
+            <div class="result-cell"><span>Affectation</span><strong>Tamby exclusivement</strong></div>
+            <div class="result-cell"><span>Durée du contrat</span><strong>Indéterminée</strong></div>
+            <div class="result-cell"><span>Demande de transfert</span><strong>Non autorisée</strong></div>
+          </div>
+          <p class="result-copy"><strong>Décision du service qualité :</strong> après analyse de votre dossier, votre conseiller est officiellement maintenu à son poste pour une durée indéterminée. Il est désormais signé et consigné au nom de Tamby.</p>
+          <div class="internal-note">
+            <span>Note interne</span>
+            <p>Le conseiller semble particulièrement satisfait de cette collaboration. Il ne souhaite formuler aucune réserve concernant cette affectation.</p>
+          </div>
+          <button class="primary whatsapp" id="contactButton" type="button">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.1 11.8a8.1 8.1 0 0 1-12 7.1L4 20l1.1-4A8.1 8.1 0 1 1 20.1 11.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.6 8.1c.2-.4.4-.4.7-.4h.4c.1 0 .3 0 .4.3l.6 1.4c.1.2.1.3 0 .5l-.4.5c-.1.1-.2.3-.1.4.2.4.6.9 1.1 1.3.5.5 1.1.8 1.5.9.2.1.3 0 .4-.1l.6-.7c.1-.2.3-.2.5-.1l1.3.6c.2.1.3.2.3.4 0 .3-.2 1-.6 1.3-.4.4-1 .6-1.5.5-.5-.1-1.2-.3-2.1-.8-1.5-.8-2.5-2.1-2.8-2.5-.3-.4-.8-1.2-.8-2s.3-1.2.5-1.5Z" fill="currentColor"/></svg>
+            Notifier mon conseiller
+          </button>
+          <p class="result-footnote">Un message sera préparé dans WhatsApp. Vous pourrez le modifier avant de l'envoyer.</p>
+          <button class="restart" id="restartButton" type="button">Recommencer l'enquête</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Traitement confidentiel · Dossier TMB-001</span>
+      <span>Service qualité © 2026</span>
+    </footer>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        category: "01 — Disponibilité",
+        title: "Comment évaluez-vous la disponibilité de votre conseiller ?",
+        hint: "Nous tenons compte des éventuelles interruptions indépendantes de sa volonté.",
+        answers: [
+          "Très satisfaisante : les échanges sont toujours agréables.",
+          "Satisfaisante : quelques indisponibilités ponctuelles.",
+          "Il s'endort parfois avant moi. La clôture d'appel reste à améliorer."
+        ]
+      },
+      {
+        category: "02 — Qualité relationnelle",
+        title: "Quel est le principal point fort de votre conseiller ?",
+        hint: "Plusieurs qualités peuvent être réunies chez un même agent.",
+        answers: [
+          "Son humour, même lorsqu'il est discutable.",
+          "Ses petites attentions.",
+          "Sa façon de me faire sourire."
+        ]
+      },
+      {
+        category: "03 — Amélioration continue",
+        title: "Quel axe d'amélioration recommanderiez-vous en priorité ?",
+        hint: "Votre réponse permettra d'actualiser son plan de progression.",
+        answers: [
+          "Un quota de bisous plus élevé.",
+          "Davantage de moments à deux.",
+          "Aucun : le dossier est correctement suivi."
+        ]
+      },
+      {
+        category: "04 — Recommandation",
+        title: "Recommanderiez-vous ce service à votre entourage ?",
+        hint: "Votre conseiller vous remercie par avance pour votre objectivité.",
+        answers: [
+          "Oui, il mérite d'être connu.",
+          "Oui, sans hésitation.",
+          "Non, je ne partage pas mes bonnes affaires."
+        ],
+        runawayIndex: 2
+      }
+    ];
+
+    const welcome = document.getElementById('welcome');
+    const questionScreen = document.getElementById('questionScreen');
+    const resultScreen = document.getElementById('resultScreen');
+    const questionContent = document.getElementById('questionContent');
+    const progressCount = document.getElementById('progressCount');
+    const progressValue = document.getElementById('progressValue');
+    const nextButton = document.getElementById('nextButton');
+    const selectionHint = document.getElementById('selectionHint');
+    const soundtrack = document.getElementById('soundtrack');
+    const soundtrackHint = document.getElementById('soundtrackHint');
+
+    function startSoundtrack() {
+      soundtrack.volume = 0.62;
+      const playback = soundtrack.play();
+      if (playback && typeof playback.then === 'function') {
+        playback.then(() => {
+          soundtrackHint.hidden = true;
+        }).catch(() => {
+          soundtrackHint.hidden = false;
+        });
+      }
+    }
+
+    document.getElementById('enableMusicButton').addEventListener('click', startSoundtrack);
+
+    let currentQuestion = 0;
+    let selectedAnswers = [];
+    let runawayCount = 0;
+    let selected = null;
+
+    function showScreen(screen) {
+      [welcome, questionScreen, resultScreen].forEach(item => item.hidden = item !== screen);
+      screen.classList.remove('screen');
+      void screen.offsetWidth;
+      screen.classList.add('screen');
+    }
+
+    function renderQuestion() {
+      const question = questions[currentQuestion];
+      selected = null;
+      runawayCount = 0;
+      nextButton.disabled = true;
+      nextButton.innerHTML = currentQuestion === questions.length - 1
+        ? 'Valider mes réponses <span aria-hidden="true">→</span>'
+        : 'Continuer <span aria-hidden="true">→</span>';
+      selectionHint.textContent = 'Veuillez sélectionner une réponse.';
+      progressCount.textContent = `${String(currentQuestion + 1).padStart(2, '0')} / 04`;
+      progressValue.style.width = `${(currentQuestion / questions.length) * 100}%`;
+
+      const heading = document.createElement('div');
+      heading.innerHTML = `
+        <div class="question-number">${question.category}</div>
+        <h2 class="question-title">${question.title}</h2>
+        <p class="question-hint">${question.hint}</p>
+      `;
+      const answers = document.createElement('div');
+      answers.className = 'answers';
+
+      question.answers.forEach((answer, index) => {
+        if (question.runawayIndex === index) {
+          const stage = document.createElement('div');
+          stage.className = 'runaway-stage';
+          const button = createAnswerButton(answer, index, true);
+          button.classList.add('answer-runaway');
+          const counter = document.createElement('p');
+          counter.className = 'runaway-counter';
+          counter.setAttribute('aria-live', 'polite');
+          stage.append(button, counter);
+          answers.append(stage);
+          button.addEventListener('click', () => {
+            if (runawayCount < 3) {
+              runawayCount += 1;
+              moveRunawayButton(button, stage, runawayCount);
+              counter.classList.add('visible');
+              counter.textContent = runawayCount < 3
+                ? `Tentative ${runawayCount}/3 — le bouton semble avoir son propre avis.`
+                : 'Trois tentatives de fuite enregistrées. Le conseiller se résigne.';
+              selectionHint.textContent = runawayCount < 3
+                ? "Une réponse tente manifestement d'échapper au contrôle qualité."
+                : 'Dernière tentative : le bouton devrait maintenant coopérer.';
+            } else {
+              selectAnswer(index, button, answers);
+              button.innerHTML = '<span class="answer-dot">✓</span><span class="answer-text">Bon, je le garde pour moi.</span>';
+              button.style.left = '0px';
+              button.style.top = '8px';
+              button.style.width = '100%';
+              counter.classList.add('visible');
+              counter.textContent = 'Réponse acceptée. Conseiller signé et consigné.';
+              selectionHint.textContent = 'Réponse enregistrée. Le conseiller est rassuré.';
+            }
+          });
+        } else {
+          const button = createAnswerButton(answer, index, false);
+          button.addEventListener('click', () => selectAnswer(index, button, answers));
+          answers.append(button);
+        }
+      });
+
+      questionContent.replaceChildren(heading, answers);
+    }
+
+    function createAnswerButton(label, index, runaway) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = runaway ? 'answer answer-runaway' : 'answer';
+      button.dataset.index = index;
+      button.innerHTML = `<span class="answer-dot"></span><span class="answer-text">${label}</span>`;
+      return button;
+    }
+
+    function selectAnswer(index, button, group) {
+      selected = index;
+      selectedAnswers[currentQuestion] = questions[currentQuestion].answers[index];
+      group.querySelectorAll('.answer').forEach(item => item.classList.remove('selected'));
+      button.classList.add('selected');
+      const dot = button.querySelector('.answer-dot');
+      if (dot) dot.textContent = '✓';
+      nextButton.disabled = false;
+      selectionHint.textContent = 'Réponse enregistrée.';
+    }
+
+    function moveRunawayButton(button, stage, attempt) {
+      const stageRect = stage.getBoundingClientRect();
+      const buttonRect = button.getBoundingClientRect();
+      const maxX = Math.max(0, stageRect.width - buttonRect.width);
+      const maxY = Math.max(0, stageRect.height - buttonRect.height);
+      let x = Math.random() * maxX;
+      let y = Math.random() * maxY;
+      if (maxX > 20 && Math.abs(x - parseFloat(button.style.left || 0)) < 18) x = Math.min(maxX, x + 32);
+      if (maxY > 10 && Math.abs(y - parseFloat(button.style.top || 8)) < 12) y = Math.max(0, maxY - y);
+      button.style.left = `${x}px`;
+      button.style.top = `${y}px`;
+      button.style.transform = `rotate(${attempt % 2 ? -1 : 1}deg)`;
+      stage.style.minHeight = `${Math.max(72, button.offsetHeight + 20)}px`;
+    }
+
+    document.getElementById('startButton').addEventListener('click', () => {
+      startSoundtrack();
+      currentQuestion = 0;
+      selectedAnswers = [];
+      showScreen(questionScreen);
+      renderQuestion();
+    });
+
+    nextButton.addEventListener('click', () => {
+      if (selected === null) return;
+      if (currentQuestion < questions.length - 1) {
+        currentQuestion += 1;
+        renderQuestion();
+      } else {
+        progressValue.style.width = '100%';
+        showScreen(resultScreen);
+      }
+    });
+
+    document.getElementById('contactButton').addEventListener('click', () => {
+      const message = '5 étoiles. Très satisfaite du service. Je te garde comme petit ami permanent pour l\'instant. ❤️';
+      const url = `https://wa.me/261383089721?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('restartButton').addEventListener('click', () => {
+      currentQuestion = 0;
+      selectedAnswers = [];
+      showScreen(welcome);
+    });
+  </script>
+</body>
+</html>
